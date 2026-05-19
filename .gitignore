@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+data/pickle_bot.db
+data/waivers/*
+data/exports/*
+venv/
+.venv/
+dist/
+build/

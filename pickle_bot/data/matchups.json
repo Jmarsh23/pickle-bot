@@ -1,0 +1,36 @@
+{
+  "Day 1": {
+    "date": "2026-06-01",
+    "matches": [
+      {
+        "team1": "Falcons",
+        "team2": "Vipers",
+        "slot": "18:00",
+        "match_types": ["Mixed Doubles", "Men's Doubles", "Women's Doubles", "Mixed Doubles"]
+      },
+      {
+        "team1": "Eagles",
+        "team2": "Sharks",
+        "slot": "19:30",
+        "match_types": ["Mixed Doubles", "Men's Doubles", "Women's Doubles", "Mixed Doubles"]
+      }
+    ]
+  },
+  "Day 2": {
+    "date": "2026-06-02",
+    "matches": [
+      {
+        "team1": "Falcons",
+        "team2": "Eagles",
+        "slot": "18:00",
+        "match_types": ["Mixed Doubles", "Men's Doubles", "Women's Doubles", "Mixed Doubles"]
+      },
+      {
+        "team1": "Vipers",
+        "team2": "Sharks",
+        "slot": "19:30",
+        "match_types": ["Mixed Doubles", "Men's Doubles", "Women's Doubles", "Mixed Doubles"]
+      }
+    ]
+  }
+}
