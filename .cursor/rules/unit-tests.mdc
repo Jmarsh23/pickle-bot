@@ -1,0 +1,29 @@
+---
+description: Always add and run unit tests for every change; do not land untested behavior
+alwaysApply: true
+---
+
+# Unit tests
+
+Every development change **must** include unit tests. Untested behavior is unfinished. Do not skip tests because the change is small or obvious.
+
+## When you write code
+
+1. Add or update tests in the **same change** as the production code.
+2. Cover the new behavior, failure/edge cases, and a regression for the bug you fixed.
+3. Run tests **after every change**, then the full suite before push/PR.
+
+```bash
+cd pickle_bot && python -m pytest tests/ -v
+```
+
+## Where tests go
+
+| Code | Tests |
+|------|--------|
+| `pickle_bot/utils/`, cogs, models | `pickle_bot/tests/test_*.py` |
+| `scripts/` process gates | `pickle_bot/tests/test_process_gates.py` |
+
+## Do not ship without tests
+
+`./scripts/unit-test-gate.py` fails if production source changed and no test file did. `.cursor/rules/pr-merge-gate.mdc` will not let untested work merge.

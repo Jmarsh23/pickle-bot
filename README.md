@@ -9,6 +9,16 @@ A Discord bot for managing pickleball tournaments, including player registration
 3. Run migrations: `alembic upgrade head`
 4. Start the bot: `cd pickle_bot && python main.py`
 
+## Tests
+
+```bash
+pip install -r requirements.txt
+cd pickle_bot
+python -m pytest tests/ -v
+```
+
+Every change must add or update unit tests. See `AGENTS.md` and `.cursor/rules/unit-tests.mdc`.
+
 ## Commands
 
 ### Player Commands
