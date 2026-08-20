@@ -1,0 +1,23 @@
+---
+description: Never merge unless every review, comment, and CI check is accepted on HEAD at the same time
+alwaysApply: true
+---
+
+# PR merge gate
+
+Agents **must not merge** (squash, rebase, or merge commit; including `gh pr merge` or the GitHub UI) unless **every gate is green in one snapshot of the current HEAD**. Green at different times does not count.
+
+If **anything is still in action**, do not merge.
+
+## Simultaneous snapshot (all must be true together)
+
+1. **Reviews are done and accepted.** Every requested reviewer must approve the current HEAD. Zero approvals means reviews are not done. An approval on an older commit is stale. `CHANGES_REQUESTED`, pending review requests, and draft PRs are in action.
+2. **Every review comment is fulfilled.** Fix it, or reply on that thread with why you will not. No silent skip.
+3. **Unit tests exist and pass on this HEAD.** `python -m pytest tests/ -v` from `pickle_bot/` must pass. Every GitHub check on HEAD is completed and successful.
+4. **CI is green on this SHA.** This repo has no Vercel preview; the `test` workflow is the deploy/CI gate. If a deployment check appears later, it must be Ready on this SHA too.
+5. **A human asked to merge after this snapshot is fully green.** Timers and “CI went green” are not permission.
+
+```bash
+cd pickle_bot && python -m pytest tests/ -v
+./scripts/pr-merge-gate.sh <pr-number>
+```
